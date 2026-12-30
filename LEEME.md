@@ -15,7 +15,7 @@ Abrir http://localhost:8765 o http://localhost:8765/ejemplo-nota.html (el mapa d
 ## Ponerlo en una nota
 
 ```html
-<iframe src="https://DIRECCION-DEL-MAPA/" title="Mapa de la altura de los ríos" loading="lazy"
+<iframe src="https://jphamada.github.io/alerta-inundaciones/" title="Mapa de la altura de los ríos" loading="lazy"
   width="100%" height="700" style="width:100%;height:clamp(600px,88vh,760px);border:0"></iframe>
 ```
 
