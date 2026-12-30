@@ -12,6 +12,7 @@
     evacuacion: { color: "#c8102e", texto: "Supera el nivel de evacuación", breve: "Evacuación", radio: 9, orden: 0 },
     alerta: { color: "#f08c00", texto: "Supera el nivel de alerta", breve: "Alerta", radio: 7.5, orden: 1 },
     normal: { color: "#12a594", texto: "Debajo del nivel de alerta", breve: "Debajo de alerta", radio: 5.5, orden: 2 },
+    gris: { color: "#8b96a1", texto: "Sin nivel de alerta definido", breve: "Sin nivel definido", radio: 4.5, orden: 3 },
     sin: { color: "#8b96a1", texto: "Sin pronóstico", breve: "Sin pronóstico", radio: 3.5, orden: 3 },
   };
   // Cada vista futura usa el pronóstico del día más cercano a "dias", dentro del rango.
@@ -48,6 +49,7 @@
   const diasHasta = (dia) => Math.round((aFecha(dia) - aFecha(diaDe(new Date()))) / 864e5);
 
   function estadoDe(v, e) {
+    if (sinNivel(e)) return "gris";
     if (e.evacuacion !== null && v >= e.evacuacion) return "evacuacion";
     if (e.alerta !== null && v >= e.alerta) return "alerta";
     return "normal";
@@ -59,9 +61,12 @@
   /** Texto completo en pantallas anchas y breve en el celular. */
   const dosLargos = (largo, breve) => el("span", {}, el("span", { class: "completo" }, largo), el("span", { class: "breve" }, breve));
 
+  const sinNivel = (e) => e.alerta === null && e.evacuacion === null;
+
   /** Situación de una estación en la vista elegida. */
   function situacion(e, v = vista) {
     if (v === "hoy") return { estado: estadoDe(e.valor, e), valor: e.valor, dia: diaDe(new Date(e.fecha)) };
+    if (sinNivel(e)) return { estado: "oculto" }; // solo se muestra en "Hoy"
     const { dias, rango } = VISTAS[v];
     const p = (e.pronostico?.puntos || [])
       .map((x) => ({ x, d: diasHasta(x[0]) }))
@@ -146,7 +151,7 @@
 
   // ---------- textos y referencias ----------
   function contar() {
-    const c = { evacuacion: 0, alerta: 0, normal: 0, sin: 0 };
+    const c = { evacuacion: 0, alerta: 0, normal: 0, gris: 0, sin: 0, oculto: 0 };
     for (const e of datos.estaciones) c[situacion(e).estado]++;
     return c;
   }
@@ -158,7 +163,7 @@
     const nivel = c.evacuacion ? "evacuación" : "alerta";
     if (vista === "hoy") {
       $("titular").textContent = n
-        ? `Los ríos superan el nivel de ${nivel} en ${n} de ${conDato} puntos de medición`
+        ? `Los ríos superan el nivel de ${nivel} en ${n} de los ${conDato} puntos con nivel definido`
         : `Ningún punto de medición supera el nivel de alerta`;
       $("bajada").textContent = "Tocá un punto para ver la altura del río en ese lugar.";
     } else {
@@ -173,7 +178,7 @@
 
   function pintarReferencias() {
     const c = contar();
-    const filas = ["evacuacion", "alerta", "normal", ...(vista === "hoy" ? [] : ["sin"])]
+    const filas = ["evacuacion", "alerta", "normal", vista === "hoy" ? "gris" : "sin"]
       .map((k) => el("li", {}, icono(k), dosLargos(textoEstado(k), ESTADOS[k].breve), `(${c[k]})`));
     if (conAgua) {
       const s = datos.satelite;
@@ -182,7 +187,7 @@
     $("referencias").replaceChildren(...filas);
     $("nota").textContent = conAgua
       ? "La mancha azul es aproximada: puede incluir bañados y arrozales, y no distingue calles ni barrios. No es un pronóstico."
-      : "Los niveles de alerta y evacuación los fijan las autoridades de cada lugar. Un punto rojo no significa que toda la ciudad esté inundada.";
+      : "Los niveles de alerta y evacuación los fijan las autoridades de cada lugar. Un punto rojo no significa que toda la ciudad esté inundada. En los puntos grises se mide el agua, pero no hay un nivel de alerta para comparar: eso no quiere decir que no haya riesgo.";
   }
 
   function pintarPuntos() {
@@ -190,6 +195,8 @@
       const m = marcas.get(e.id);
       if (!m) continue;
       const s = situacion(e);
+      m.boton.hidden = s.estado === "oculto";
+      if (m.boton.hidden) continue;
       m.boton.replaceChildren(icono(s.estado, s.rumbo));
       m.boton.classList.toggle("elegido", elegida === e);
       m.boton.style.zIndex = elegida === e ? 9 : 4 - ESTADOS[s.estado].orden;
@@ -198,9 +205,11 @@
     }
   }
 
+  const tienePronostico = (v) => datos.estaciones.some((e) => situacion(e, v).dia);
+
   function pintarVistas() {
     const botones = Object.entries(VISTAS)
-      .filter(([k]) => k === "hoy" || datos.estaciones.some((e) => situacion(e, k).estado !== "sin"))
+      .filter(([k]) => k === "hoy" || tienePronostico(k))
       .map(([k, v]) => el("button", { type: "button", "data-vista": k, "aria-pressed": k === vista, onclick: () => cambiarVista(k) }, v.boton));
     $("vistas").replaceChildren(...botones);
     $("vistas").hidden = botones.length < 2;
@@ -253,10 +262,13 @@
 
   function pintarFicha(e) {
     const s = situacion(e), futuro = vista !== "hoy";
-    const lugar = [e.rio && (/^Río /.test(e.rio) ? e.rio : `Río ${e.rio}`), e.provincia].filter(Boolean).join(", ");
+    const lugar = [e.rio && (/^(Río|Arroyo|Lago|Laguna|Canal|Riacho|Riachuelo|Estero|Dique|Embalse|Bajo|Cuenca|Bañado|Mar)( |$)/i.test(e.rio) ? e.rio : `Río ${e.rio}`), e.provincia].filter(Boolean).join(", ");
     const nodos = [el("h2", {}, e.nombre), el("p", { class: "lugar" }, lugar)];
-    if (s.estado === "sin") {
+    if (s.estado === "sin" || s.estado === "oculto") {
       nodos.push(el("p", {}, "No hay pronóstico publicado para este lugar y ese plazo."));
+    } else if (s.estado === "gris") {
+      nodos.push(el("p", { class: "sello" }, icono("gris"), ESTADOS.gris.texto),
+        el("p", {}, `El medidor marca ${metros(s.valor)}. Como no hay un nivel de alerta para este lugar, no se puede decir si es una altura normal o peligrosa.`));
     } else {
       nodos.push(el("p", { class: "sello" }, icono(s.estado, s.rumbo), textoEstado(s.estado)));
       nodos.push(el("p", {}, futuro
@@ -286,6 +298,8 @@
     const niveles = [["Evacuación", e.evacuacion, "#c8102e"], ["Alerta", e.alerta, "#f08c00"]].filter((n) => n[1] !== null);
     const valores = [...todos.flatMap((p) => [p.v, p.a, p.b]), ...niveles.map((n) => n[1])].filter((v) => v !== null && v !== undefined);
     let v0 = Math.min(...valores), v1 = Math.max(...valores);
+    // Al menos 1 metro de escala, para que unos centímetros no parezcan una gran crecida
+    const falta = Math.max(0, 1 - (v1 - v0)) / 2; v0 -= falta; v1 += falta;
     const aire = (v1 - v0 || 1) * 0.12; v0 -= aire; v1 += aire;
     const x = (d) => m.i + ((t(d) - t0) / (t1 - t0 || 1)) * (W - m.i - m.d);
     const y = (v) => H - m.b - ((v - v0) / (v1 - v0)) * (H - m.b - m.s);
@@ -333,7 +347,7 @@
   }
 
   function pintarLista() {
-    const filas = datos.estaciones.map((e) => ({ e, s: situacion(e) })).filter(({ s }) => s.estado !== "sin")
+    const filas = datos.estaciones.map((e) => ({ e, s: situacion(e) })).filter(({ s }) => s.valor !== undefined)
       .sort((a, b) => ESTADOS[a.s.estado].orden - ESTADOS[b.s.estado].orden || a.e.nombre.localeCompare(b.e.nombre, "es"))
       .map(({ e, s }) => el("tr", {},
         el("td", {}, el("button", { type: "button", onclick: (ev) => elegir(e, ev.currentTarget) }, icono(s.estado, s.rumbo),
@@ -357,7 +371,7 @@
       return;
     }
     const pedida = parametros.get("vista");
-    if (VISTAS[pedida] && datos.estaciones.some((e) => situacion(e, pedida).estado !== "sin")) vista = pedida;
+    if (VISTAS[pedida] && tienePronostico(pedida)) vista = pedida;
     conAgua = parametros.get("agua") === "1" && !!datos.satelite;
 
     pintarVistas(); pintarTextos(); pintarReferencias();

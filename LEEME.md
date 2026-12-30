@@ -41,7 +41,8 @@ Después se actualiza solo a las 10:37 y 22:37 (GitHub puede demorarse). Tambié
 
 ## Criterios
 
-- Solo se muestran puntos con nivel de alerta o evacuación definido y una medición de los últimos 3 días.
+- Se muestran puntos con una medición de los últimos 3 días.
+- Los grises no tienen nivel de alerta ni de evacuación definido. Aparecen solo en la vista "Hoy" y no cuentan en el titular.
 - Si un puerto aparece en dos redes, se usa la de Prefectura.
 - "Una semana" usa el pronóstico más cercano a 7 días (entre 4 y 10); "dos semanas", el más cercano a 14 (entre 11 y 17).
 - La capa satelital combina 4 días para reducir los huecos por nubes y pinta donde al menos la mitad del píxel tiene agua no permanente.

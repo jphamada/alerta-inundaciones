@@ -398,5 +398,1240 @@
   "nombre": "Rosario del Tala",
   "rio": "Gualeguay",
   "provincia": "Entre Ríos"
+ },
+ "59": {
+  "nombre": "Isla del Cerrito",
+  "rio": "Paraguay",
+  "provincia": "Chaco"
+ },
+ "60": {
+  "nombre": "Pepirí Miní",
+  "rio": "Uruguay",
+  "provincia": "Misiones"
+ },
+ "61": {
+  "nombre": "El Soberbio",
+  "rio": "Uruguay",
+  "provincia": "Misiones"
+ },
+ "63": {
+  "nombre": "Alba Posse",
+  "rio": "Uruguay",
+  "provincia": "Misiones"
+ },
+ "64": {
+  "nombre": "Panambí",
+  "rio": "Uruguay",
+  "provincia": "Misiones"
+ },
+ "5430": {
+  "nombre": "Federación Embalse",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "1699": {
+  "nombre": "Nueva Palmira",
+  "rio": "Uruguay",
+  "provincia": "República Oriental del Uruguay"
+ },
+ "2232": {
+  "nombre": "Paysandú",
+  "rio": "Uruguay",
+  "provincia": "República Oriental del Uruguay"
+ },
+ "2235": {
+  "nombre": "Fray Bentos",
+  "rio": "Uruguay",
+  "provincia": "República Oriental del Uruguay"
+ },
+ "1706": {
+  "nombre": "Oyarvide",
+  "rio": "",
+  "provincia": ""
+ },
+ "1739": {
+  "nombre": "Atalaya",
+  "rio": "Río de la Plata",
+  "provincia": "Buenos Aires"
+ },
+ "1740": {
+  "nombre": "Pilote Norden",
+  "rio": "Río de la Plata",
+  "provincia": ""
+ },
+ "1742": {
+  "nombre": "Mar del Plata",
+  "rio": "Mar Argentino",
+  "provincia": "Buenos Aires"
+ },
+ "149": {
+  "nombre": "Canal Seoane",
+  "rio": "Canal Seoane",
+  "provincia": "Buenos Aires"
+ },
+ "1698": {
+  "nombre": "Arroyo Carapachay",
+  "rio": "Arroyo Carapachay",
+  "provincia": "Buenos Aires"
+ },
+ "1743": {
+  "nombre": "Arroyo Las Piedras - Rep. del Líbano",
+  "rio": "Cuenca Sarandí-Santo Domingo",
+  "provincia": "Buenos Aires"
+ },
+ "1744": {
+  "nombre": "Arroyo San Francisco",
+  "rio": "Cuenca Sarandí-Santo Domingo",
+  "provincia": "Buenos Aires"
+ },
+ "6163": {
+  "nombre": "INTA Delta",
+  "rio": "Paraná de las Palmas",
+  "provincia": "Buenos Aires"
+ },
+ "6950": {
+  "nombre": "Líbano",
+  "rio": "Arroyo Las Piedras",
+  "provincia": "Buenos Aires"
+ },
+ "6952": {
+  "nombre": "Olmos",
+  "rio": "Canal Santo Domingo",
+  "provincia": "Buenos Aires"
+ },
+ "5876": {
+  "nombre": "Carabelas",
+  "rio": "Carabelas",
+  "provincia": "Buenos Aires"
+ },
+ "8415": {
+  "nombre": "SFranTOR",
+  "rio": "San Francisco",
+  "provincia": "Buenos Aires"
+ },
+ "2113": {
+  "nombre": "Autopista A01",
+  "rio": "Arroyo Colastiné",
+  "provincia": "Santa Fe"
+ },
+ "2119": {
+  "nombre": "Ruta Provincial 17",
+  "rio": "Segundo (Plujunta)",
+  "provincia": "Córdoba"
+ },
+ "2121": {
+  "nombre": "Autopista A01",
+  "rio": "Arroyo El Monje",
+  "provincia": "Santa Fe"
+ },
+ "2123": {
+  "nombre": "Algarrobo del Águila",
+  "rio": "Atuel",
+  "provincia": "La Pampa"
+ },
+ "2127": {
+  "nombre": "Santa Isabel",
+  "rio": "Salado",
+  "provincia": "La Pampa"
+ },
+ "2129": {
+  "nombre": "Arrecifes",
+  "rio": "Arrecifes",
+  "provincia": "Buenos Aires"
+ },
+ "2135": {
+  "nombre": "La Plateada",
+  "rio": "De los Patos",
+  "provincia": "San Juan"
+ },
+ "2136": {
+  "nombre": "Cañada Ancha",
+  "rio": "Salado",
+  "provincia": "Mendoza"
+ },
+ "2137": {
+  "nombre": "Gendarmería",
+  "rio": "Poti Malal",
+  "provincia": "Mendoza"
+ },
+ "2139": {
+  "nombre": "Coronda",
+  "rio": "Coronda",
+  "provincia": "Santa Fe"
+ },
+ "2144": {
+  "nombre": "Escuela",
+  "rio": "Quemquemtreu",
+  "provincia": "Río Negro"
+ },
+ "2146": {
+  "nombre": "Puente Blanco",
+  "rio": "Gallegos",
+  "provincia": "Santa Cruz"
+ },
+ "2147": {
+  "nombre": "Rincón de los Morr",
+  "rio": "Penitente",
+  "provincia": "Santa Cruz"
+ },
+ "2149": {
+  "nombre": "Perfil Tipo",
+  "rio": "Iguazú",
+  "provincia": "Misiones"
+ },
+ "2150": {
+  "nombre": "Paso Ledesma",
+  "rio": "Miriñay",
+  "provincia": "Corrientes"
+ },
+ "2151": {
+  "nombre": "Necochea",
+  "rio": "Quequén Grande",
+  "provincia": "Buenos Aires"
+ },
+ "2160": {
+  "nombre": "Pichi Mahuida",
+  "rio": "Colorado",
+  "provincia": "Río Negro"
+ },
+ "2162": {
+  "nombre": "La Elena",
+  "rio": "Carrenleufú",
+  "provincia": "Chubut"
+ },
+ "2164": {
+  "nombre": "La Leona",
+  "rio": "",
+  "provincia": "Santa Cruz"
+ },
+ "2165": {
+  "nombre": "Charles Fhur",
+  "rio": "",
+  "provincia": "Santa Cruz"
+ },
+ "2175": {
+  "nombre": "Canal Macapillo",
+  "rio": "",
+  "provincia": "Salta"
+ },
+ "2180": {
+  "nombre": "Canalejas",
+  "rio": "Desaguadero",
+  "provincia": "Mendoza"
+ },
+ "2181": {
+  "nombre": "Ameghino",
+  "rio": "Chubut",
+  "provincia": "Chubut"
+ },
+ "2183": {
+  "nombre": "Guido",
+  "rio": "Mendoza",
+  "provincia": "Mendoza"
+ },
+ "2184": {
+  "nombre": "El Azul",
+  "rio": "Azul",
+  "provincia": "Río Negro"
+ },
+ "2185": {
+  "nombre": "Paso de la Cina",
+  "rio": "Dulce",
+  "provincia": "Santiago del Estero"
+ },
+ "2189": {
+  "nombre": "Embarcación",
+  "rio": "Bermejo",
+  "provincia": "Salta"
+ },
+ "2193": {
+  "nombre": "Puerto Lavalle",
+  "rio": "Bermejo",
+  "provincia": "Formosa"
+ },
+ "2194": {
+  "nombre": "Puerto Velaz",
+  "rio": "Bermejo",
+  "provincia": "Chaco"
+ },
+ "2196": {
+  "nombre": "Tinogasta",
+  "rio": "Abaucán",
+  "provincia": "Catamarca"
+ },
+ "2197": {
+  "nombre": "Pinto",
+  "rio": "Salado",
+  "provincia": "Santiago del Estero"
+ },
+ "2198": {
+  "nombre": "Paso Cerrito",
+  "rio": "Arroyo Batel",
+  "provincia": "Corrientes"
+ },
+ "2199": {
+  "nombre": "Los Laureles",
+  "rio": "Corrientes",
+  "provincia": "Corrientes"
+ },
+ "2201": {
+  "nombre": "Paraje La Lechuza",
+  "rio": "Arroyo El Soberbio",
+  "provincia": "Misiones"
+ },
+ "2202": {
+  "nombre": "Ruta Nacional 8",
+  "rio": "Cuarto",
+  "provincia": "Córdoba"
+ },
+ "2204": {
+  "nombre": "Pueblo Andino",
+  "rio": "Carcarañá",
+  "provincia": "Santa Fe"
+ },
+ "2205": {
+  "nombre": "Villaguay",
+  "rio": "Gualeguay",
+  "provincia": "Entre Ríos"
+ },
+ "2208": {
+  "nombre": "Los Glaciares",
+  "rio": "",
+  "provincia": "Santa Cruz"
+ },
+ "2210": {
+  "nombre": "Paso de Indios",
+  "rio": "Neuquén",
+  "provincia": "Neuquén"
+ },
+ "2213": {
+  "nombre": "La Pantanosa",
+  "rio": "Canal Regulador N°4",
+  "provincia": "Santa Fe"
+ },
+ "2216": {
+  "nombre": "Olivia",
+  "rio": "Olivia",
+  "provincia": "Tierra del Fuego"
+ },
+ "2228": {
+  "nombre": "De las Vueltas",
+  "rio": "",
+  "provincia": "Santa Cruz"
+ },
+ "2355": {
+  "nombre": "Nacimiento",
+  "rio": "Senguerr",
+  "provincia": "Chubut"
+ },
+ "2593": {
+  "nombre": "La Maroma",
+  "rio": "Arenales",
+  "provincia": "Salta"
+ },
+ "2608": {
+  "nombre": "La Jaula",
+  "rio": "Diamante",
+  "provincia": "Mendoza"
+ },
+ "2671": {
+  "nombre": "Canal Finca Agropecuaria",
+  "rio": "",
+  "provincia": "Salta"
+ },
+ "2672": {
+  "nombre": "Finca Agropecuaria",
+  "rio": "Juramento",
+  "provincia": "Salta"
+ },
+ "2673": {
+  "nombre": "Ruta Nacional 168",
+  "rio": "Colastiné",
+  "provincia": "Santa Fe"
+ },
+ "2732": {
+  "nombre": "La Angostura",
+  "rio": "Atuel",
+  "provincia": "Mendoza"
+ },
+ "2762": {
+  "nombre": "Hito fronterizo",
+  "rio": "Puelo",
+  "provincia": "Chubut"
+ },
+ "2807": {
+  "nombre": "El Arenal",
+  "rio": "Salado",
+  "provincia": "Santiago del Estero"
+ },
+ "2809": {
+  "nombre": "Ruta Provincial 26",
+  "rio": "Quinto",
+  "provincia": "Córdoba"
+ },
+ "2812": {
+  "nombre": "Lago Viedma",
+  "rio": "Lago Viedma",
+  "provincia": "Santa Cruz"
+ },
+ "2813": {
+  "nombre": "Paso Mesa",
+  "rio": "Miriñay",
+  "provincia": "Corrientes"
+ },
+ "2823": {
+  "nombre": "Cabra Corral",
+  "rio": "Juramento",
+  "provincia": "Salta"
+ },
+ "2824": {
+  "nombre": "Valle Noble",
+  "rio": "Valenzuela",
+  "provincia": "Mendoza"
+ },
+ "2830": {
+  "nombre": "Brazo Largo",
+  "rio": "Paraná Guazú",
+  "provincia": "Entre Ríos"
+ },
+ "2832": {
+  "nombre": "Paso Lucero",
+  "rio": "Corriente",
+  "provincia": "Corrientes"
+ },
+ "2833": {
+  "nombre": "Ruta Provincial 1",
+  "rio": "Arroyo Leyes",
+  "provincia": "Santa Fe"
+ },
+ "2836": {
+  "nombre": "Paso La Llana",
+  "rio": "Arroyo Barrancas",
+  "provincia": "Corrientes"
+ },
+ "2837": {
+  "nombre": "Ruta Nacional 12",
+  "rio": "Nogoyá",
+  "provincia": "Entre Ríos"
+ },
+ "2838": {
+  "nombre": "Ruta Nacional 205",
+  "rio": "Arroyo Saladillo",
+  "provincia": "Buenos Aires"
+ },
+ "2842": {
+  "nombre": "Posadas",
+  "rio": "Lago Posadas",
+  "provincia": "Santa Cruz"
+ },
+ "2843": {
+  "nombre": "Ruta Provincial 11",
+  "rio": "Mitre",
+  "provincia": "Santa Cruz"
+ },
+ "2844": {
+  "nombre": "Pueyrredón",
+  "rio": "Lago Pueyrredón",
+  "provincia": "Santa Cruz"
+ },
+ "2845": {
+  "nombre": "Brazo Chacab",
+  "rio": "Lago San Martín",
+  "provincia": "Santa Cruz"
+ },
+ "2853": {
+  "nombre": "Paso Alonso",
+  "rio": "Gualeguay",
+  "provincia": "Entre Ríos"
+ },
+ "2854": {
+  "nombre": "Ruta Provincial 5",
+  "rio": "Arroyo Riachuelo",
+  "provincia": "Corrientes"
+ },
+ "2855": {
+  "nombre": "Ruta Provincial 41",
+  "rio": "Salado",
+  "provincia": "Buenos Aires"
+ },
+ "6263": {
+  "nombre": "Camino secundario",
+  "rio": "Primero (Suquía)",
+  "provincia": "Córdoba"
+ },
+ "6301": {
+  "nombre": "Valle Inferior",
+  "rio": "Chubut",
+  "provincia": "Chubut"
+ },
+ "6356": {
+  "nombre": "Ruta Nacional 11",
+  "rio": "Arroyo Malabrigo",
+  "provincia": "Santa Fe"
+ },
+ "6357": {
+  "nombre": "Cruz Alta",
+  "rio": "Carcarañá",
+  "provincia": "Santa Fe"
+ },
+ "6359": {
+  "nombre": "Puente Carretero",
+  "rio": "Salado",
+  "provincia": "Buenos Aires"
+ },
+ "6360": {
+  "nombre": "Dique Aforador",
+  "rio": "Saladillo",
+  "provincia": "Córdoba"
+ },
+ "6361": {
+  "nombre": "Piedras Moras",
+  "rio": "Tercero",
+  "provincia": "Córdoba"
+ },
+ "6362": {
+  "nombre": "Neuquén",
+  "rio": "Neuquén",
+  "provincia": "Neuquén"
+ },
+ "6364": {
+  "nombre": "Ruta Nacional 178",
+  "rio": "Carcarañá",
+  "provincia": "Santa Fe"
+ },
+ "6365": {
+  "nombre": "Güemes",
+  "rio": "Mojotoro",
+  "provincia": "Salta"
+ },
+ "6374": {
+  "nombre": "Dique Los Quiroga",
+  "rio": "Dulce",
+  "provincia": "Santiago del Estero"
+ },
+ "6376": {
+  "nombre": "Gualjaina",
+  "rio": "Chubut",
+  "provincia": "Chubut"
+ },
+ "6380": {
+  "nombre": "Arroyo De las Chañaritas",
+  "rio": "",
+  "provincia": "Buenos Aires"
+ },
+ "6382": {
+  "nombre": "Las Loicas",
+  "rio": "Chico",
+  "provincia": "Mendoza"
+ },
+ "6383": {
+  "nombre": "La Tapa",
+  "rio": "De Las Cañitas",
+  "provincia": "Córdoba"
+ },
+ "6386": {
+  "nombre": "Cerro Condor",
+  "rio": "Chubut",
+  "provincia": "Chubut"
+ },
+ "6388": {
+  "nombre": "La Gotera",
+  "rio": "Grande",
+  "provincia": "Mendoza"
+ },
+ "6389": {
+  "nombre": "Las Tapias",
+  "rio": "Las Tapias",
+  "provincia": "Córdoba"
+ },
+ "6391": {
+  "nombre": "Laguna La Margarita",
+  "rio": "",
+  "provincia": "Córdoba"
+ },
+ "6393": {
+  "nombre": "General Alvear",
+  "rio": "Arroyo Las Flores",
+  "provincia": "Buenos Aires"
+ },
+ "6394": {
+  "nombre": "Pedro Luro",
+  "rio": "Colorado",
+  "provincia": "Buenos Aires"
+ },
+ "6395": {
+  "nombre": "Vuelta de Obligado",
+  "rio": "Paraná",
+  "provincia": "Buenos Aires"
+ },
+ "6396": {
+  "nombre": "La Carlota",
+  "rio": "Cuarto",
+  "provincia": "Córdoba"
+ },
+ "6397": {
+  "nombre": "Pergamino",
+  "rio": "Arroyo Pergamino",
+  "provincia": "Buenos Aires"
+ },
+ "6401": {
+  "nombre": "Motomel",
+  "rio": "Arroyo Del Medio",
+  "provincia": "Buenos Aires"
+ },
+ "6406": {
+  "nombre": "La Estrechura",
+  "rio": "Grande",
+  "provincia": "Mendoza"
+ },
+ "6418": {
+  "nombre": "La Pampa",
+  "rio": "Arroyo Potrol",
+  "provincia": "La Pampa"
+ },
+ "6421": {
+  "nombre": "Paso de Loro",
+  "rio": "Atuel",
+  "provincia": "Mendoza"
+ },
+ "6422": {
+  "nombre": "Ruta Nacional 127",
+  "rio": "Mocoretá",
+  "provincia": "Corrientes"
+ },
+ "6423": {
+  "nombre": "Ruta Nacional 11",
+  "rio": "Arroyo Del Doll",
+  "provincia": "Entre Ríos"
+ },
+ "6424": {
+  "nombre": "Tincunaco",
+  "rio": "Cuarto",
+  "provincia": "Córdoba"
+ },
+ "6426": {
+  "nombre": "Ruta Nacional 3",
+  "rio": "Sauce Grande",
+  "provincia": "Buenos Aires"
+ },
+ "6427": {
+  "nombre": "Ruta Nacional 226",
+  "rio": "Arroyo De los Huesos",
+  "provincia": "Buenos Aires"
+ },
+ "6429": {
+  "nombre": "Calingasta",
+  "rio": "Blanco",
+  "provincia": "San Juan"
+ },
+ "6430": {
+  "nombre": "Paso Alsina",
+  "rio": "Colorado",
+  "provincia": "Buenos Aires"
+ },
+ "6432": {
+  "nombre": "Laguna Blanca",
+  "rio": "Negro",
+  "provincia": "Chaco"
+ },
+ "6435": {
+  "nombre": "Ruta Nacional 12 vieja",
+  "rio": "Piray Guazú",
+  "provincia": "Misiones"
+ },
+ "6439": {
+  "nombre": "Valle Hermoso",
+  "rio": "Piray Mini",
+  "provincia": "Misiones"
+ },
+ "6442": {
+  "nombre": "Comandante Luis Piedrabuena",
+  "rio": "Santa Cruz",
+  "provincia": "Santa Cruz"
+ },
+ "6444": {
+  "nombre": "Hostería El Trapiche",
+  "rio": "Trapiche",
+  "provincia": "San Luis"
+ },
+ "6445": {
+  "nombre": "Justo Daract",
+  "rio": "Quinto",
+  "provincia": "San Luis"
+ },
+ "6446": {
+  "nombre": "Ruta Provincial 23",
+  "rio": "De las Barrancas",
+  "provincia": "Córdoba"
+ },
+ "6447": {
+  "nombre": "La Escuela - Río Hondo",
+  "rio": "Dulce",
+  "provincia": "Santiago del Estero"
+ },
+ "6454": {
+  "nombre": "Obra de control, aguas abajo",
+  "rio": "Negro",
+  "provincia": "Chaco"
+ },
+ "6456": {
+  "nombre": "Villa San Martín",
+  "rio": "Dulce",
+  "provincia": "Santiago del Estero"
+ },
+ "6457": {
+  "nombre": "Embalse Cruz Bajada",
+  "rio": "",
+  "provincia": "Santiago del Estero"
+ },
+ "6459": {
+  "nombre": "Cruz Bajada",
+  "rio": "Canal de Dios",
+  "provincia": "Santiago del Estero"
+ },
+ "6460": {
+  "nombre": "Atahona",
+  "rio": "Gastona",
+  "provincia": "Tucumán"
+ },
+ "6461": {
+  "nombre": "Ruta Nacional 11",
+  "rio": "Arroyo Las Garzas",
+  "provincia": "Santa Fe"
+ },
+ "6462": {
+  "nombre": "Puesto Hernández",
+  "rio": "Colorado",
+  "provincia": "La Pampa"
+ },
+ "6463": {
+  "nombre": "Fraile Pintado",
+  "rio": "Ledesma",
+  "provincia": "Jujuy"
+ },
+ "6464": {
+  "nombre": "Ledesma",
+  "rio": "San Pedro",
+  "provincia": "Jujuy"
+ },
+ "6465": {
+  "nombre": "Dique de la Rosa",
+  "rio": "San Juan",
+  "provincia": "San Juan"
+ },
+ "6466": {
+  "nombre": "Los Palacios",
+  "rio": "Vinchina",
+  "provincia": "La Rioja"
+ },
+ "6467": {
+  "nombre": "La Barda",
+  "rio": "Malargüe",
+  "provincia": "Mendoza"
+ },
+ "6469": {
+  "nombre": "Toma Obras Sanitarias",
+  "rio": "Vipos",
+  "provincia": "Tucumán"
+ },
+ "6472": {
+  "nombre": "Avenida Circunvalación",
+  "rio": "Quinto",
+  "provincia": "San Luis"
+ },
+ "6478": {
+  "nombre": "Turbio Viejo",
+  "rio": "Turbio",
+  "provincia": "Santa Cruz"
+ },
+ "6479": {
+  "nombre": "El Brete",
+  "rio": "El Tala",
+  "provincia": "Tucumán"
+ },
+ "6480": {
+  "nombre": "Jume Esquina",
+  "rio": "",
+  "provincia": "Santiago del Estero"
+ },
+ "6481": {
+  "nombre": "Ruta Provincial 9",
+  "rio": "Grande",
+  "provincia": "San Luis"
+ },
+ "6483": {
+  "nombre": "Salto de la Tosc",
+  "rio": "Desaguadero",
+  "provincia": "San Luis"
+ },
+ "6500": {
+  "nombre": "Puente camino a Buen Pasto",
+  "rio": "Senguerr",
+  "provincia": "Chubut"
+ },
+ "6504": {
+  "nombre": "Ruta Nacional 157",
+  "rio": "Seco",
+  "provincia": "Tucumán"
+ },
+ "6505": {
+  "nombre": "Monteagudo",
+  "rio": "Chico",
+  "provincia": "Tucumán"
+ },
+ "6506": {
+  "nombre": "Alta Gracia",
+  "rio": "Salí",
+  "provincia": "Tucumán"
+ },
+ "6507": {
+  "nombre": "Chos Malal",
+  "rio": "Neuquén",
+  "provincia": "Neuquén"
+ },
+ "6508": {
+  "nombre": "Puerto Rico",
+  "rio": "Paraná",
+  "provincia": "Misiones"
+ },
+ "6509": {
+  "nombre": "Moussy",
+  "rio": "El Rey",
+  "provincia": "Santa Fe"
+ },
+ "6511": {
+  "nombre": "Las Palmas",
+  "rio": "Paraguay",
+  "provincia": "Chaco"
+ },
+ "6516": {
+  "nombre": "Cerro Palique",
+  "rio": "Vizcachas",
+  "provincia": "Santa Cruz"
+ },
+ "6518": {
+  "nombre": "La Puntilla",
+  "rio": "Atuel",
+  "provincia": "La Pampa"
+ },
+ "6519": {
+  "nombre": "San Martín de los Andes",
+  "rio": "Arroyo Trabunco",
+  "provincia": "Neuquén"
+ },
+ "6522": {
+  "nombre": "Puente Internacional P. Rosales",
+  "rio": "Pepirí Guazú",
+  "provincia": "Misiones"
+ },
+ "6523": {
+  "nombre": "AM20",
+  "rio": "Laguna El Uncal",
+  "provincia": "La Pampa"
+ },
+ "6529": {
+  "nombre": "San Martín de los Andes",
+  "rio": "Lago Lácar",
+  "provincia": "Neuquén"
+ },
+ "6533": {
+  "nombre": "Bella Vista",
+  "rio": "Gallegos Chico",
+  "provincia": "Santa Cruz"
+ },
+ "6534": {
+  "nombre": "Km 101",
+  "rio": "San Juan",
+  "provincia": "San Juan"
+ },
+ "6535": {
+  "nombre": "Ruta Nacional 3",
+  "rio": "Chico",
+  "provincia": "Santa Cruz"
+ },
+ "6540": {
+  "nombre": "Icaño",
+  "rio": "Salado",
+  "provincia": "Santiago del Estero"
+ },
+ "6544": {
+  "nombre": "Carmen de Areco",
+  "rio": "Areco",
+  "provincia": "Buenos Aires"
+ },
+ "6548": {
+  "nombre": "Aguas Blancas",
+  "rio": "Bermejo",
+  "provincia": "Salta"
+ },
+ "6553": {
+  "nombre": "Ruta Provincial 28",
+  "rio": "Bañado La Estrella",
+  "provincia": "Formosa"
+ },
+ "6570": {
+  "nombre": "Trelew",
+  "rio": "Chubut",
+  "provincia": "Chubut"
+ },
+ "6577": {
+  "nombre": "Coropampa",
+  "rio": "Las Conchas",
+  "provincia": "Salta"
+ },
+ "6581": {
+  "nombre": "Puesto 2",
+  "rio": "Azul",
+  "provincia": "Chubut"
+ },
+ "6586": {
+  "nombre": "Desembocadura",
+  "rio": "Metán",
+  "provincia": "Salta"
+ },
+ "6591": {
+  "nombre": "Vinter",
+  "rio": "Lago Vinter",
+  "provincia": "Chubut"
+ },
+ "6592": {
+  "nombre": "El Saltito",
+  "rio": "Arroyo Saltito",
+  "provincia": "Misiones"
+ },
+ "6593": {
+  "nombre": "Primera Angostura",
+  "rio": "Negro",
+  "provincia": "Río Negro"
+ },
+ "6595": {
+  "nombre": "Canal A22",
+  "rio": "Laguna La Picasa",
+  "provincia": "Buenos Aires"
+ },
+ "6597": {
+  "nombre": "El Encón",
+  "rio": "Arenales",
+  "provincia": "Salta"
+ },
+ "6604": {
+  "nombre": "Puente Quemado",
+  "rio": "Areco",
+  "provincia": "Buenos Aires"
+ },
+ "6608": {
+  "nombre": "Los Altares",
+  "rio": "Chubut",
+  "provincia": "Chubut"
+ },
+ "6610": {
+  "nombre": "El Foyel",
+  "rio": "Escondido",
+  "provincia": "Río Negro"
+ },
+ "6611": {
+  "nombre": "Las Violetas",
+  "rio": "Chico",
+  "provincia": "Tierra del Fuego"
+ },
+ "6616": {
+  "nombre": "Aguas Abajo",
+  "rio": "Dique Belén",
+  "provincia": "Catamarca"
+ },
+ "6623": {
+  "nombre": "Canal Devoto Ruta Provincial 4",
+  "rio": "Quinto",
+  "provincia": "Córdoba"
+ },
+ "6624": {
+  "nombre": "Ruta Nacional 35 y Ruta Nacional 7",
+  "rio": "Arroyo El Aji",
+  "provincia": "Córdoba"
+ },
+ "6625": {
+  "nombre": "Chico 2",
+  "rio": "Chico",
+  "provincia": "Tierra del Fuego"
+ },
+ "6627": {
+  "nombre": "Compuerta Alternativa Norte AD",
+  "rio": "",
+  "provincia": "Santa Fe"
+ },
+ "6628": {
+  "nombre": "Villa de Mazán",
+  "rio": "Colorado",
+  "provincia": "La Rioja"
+ },
+ "6631": {
+  "nombre": "Aguas abajo",
+  "rio": "Dique Sotomayor",
+  "provincia": "Catamarca"
+ },
+ "6636": {
+  "nombre": "Gregores",
+  "rio": "Chico",
+  "provincia": "Santa Cruz"
+ },
+ "6637": {
+  "nombre": "Azud los Colorados",
+  "rio": "Bermejo",
+  "provincia": "La Rioja"
+ },
+ "6638": {
+  "nombre": "Embalse",
+  "rio": "Dique Belén",
+  "provincia": "Catamarca"
+ },
+ "6639": {
+  "nombre": "Afluente Río Grande",
+  "rio": "",
+  "provincia": "Tierra del Fuego"
+ },
+ "6640": {
+  "nombre": "Ñorquinco",
+  "rio": "Ñorquinco",
+  "provincia": "Río Negro"
+ },
+ "6647": {
+  "nombre": "Paso Duarte Ruta Provincial 22",
+  "rio": "Gualeguay",
+  "provincia": "Entre Ríos"
+ },
+ "6648": {
+  "nombre": "Cullén 1",
+  "rio": "Cullén",
+  "provincia": "Tierra del Fuego"
+ },
+ "6649": {
+  "nombre": "Lago Puelo",
+  "rio": "Lago Puelo",
+  "provincia": "Chubut"
+ },
+ "6650": {
+  "nombre": "Ruta Provincial 323",
+  "rio": "Salí",
+  "provincia": "Tucumán"
+ },
+ "6651": {
+  "nombre": "Tuhama",
+  "rio": "Dulce",
+  "provincia": "Santiago del Estero"
+ },
+ "6652": {
+  "nombre": "Puente Colgante",
+  "rio": "Lipeo",
+  "provincia": "Salta"
+ },
+ "6653": {
+  "nombre": "Estancia San Julio",
+  "rio": "Grande",
+  "provincia": "Tierra del Fuego"
+ },
+ "6654": {
+  "nombre": "Frontera",
+  "rio": "Carreras",
+  "provincia": "Santa Cruz"
+ },
+ "6655": {
+  "nombre": "Seminario Diocesano",
+  "rio": "Arroyo Azul",
+  "provincia": "Buenos Aires"
+ },
+ "6657": {
+  "nombre": "Vinchina",
+  "rio": "Vinchina",
+  "provincia": "La Rioja"
+ },
+ "6658": {
+  "nombre": "Puerto Dalmacia",
+  "rio": "Paraguay",
+  "provincia": "Formosa"
+ },
+ "6659": {
+  "nombre": "Tatané",
+  "rio": "Riacho Salado",
+  "provincia": "Formosa"
+ },
+ "6660": {
+  "nombre": "Villa General Güemes",
+  "rio": "Pilcomayo",
+  "provincia": "Formosa"
+ },
+ "6661": {
+  "nombre": "Límite con La Rioja",
+  "rio": "Abaucán",
+  "provincia": "La Rioja"
+ },
+ "6664": {
+  "nombre": "Ruta Nacional 14",
+  "rio": "Arroyo Mocoretá",
+  "provincia": "Corrientes"
+ },
+ "6665": {
+  "nombre": "San Antonio",
+  "rio": "San Antonio",
+  "provincia": "Misiones"
+ },
+ "6667": {
+  "nombre": "Límite con Chile",
+  "rio": "Vizcachas",
+  "provincia": "Santa Cruz"
+ },
+ "6669": {
+  "nombre": "Cayastá",
+  "rio": "San Javier",
+  "provincia": "Santa Fe"
+ },
+ "6671": {
+  "nombre": "Nacimiento",
+  "rio": "Vizcachas",
+  "provincia": "Santa Cruz"
+ },
+ "6672": {
+  "nombre": "Ona",
+  "rio": "Ona",
+  "provincia": "Tierra del Fuego"
+ },
+ "6678": {
+  "nombre": "Alarache",
+  "rio": "Bermejo",
+  "provincia": "Salta"
+ },
+ "6681": {
+  "nombre": "Sitio 2",
+  "rio": "Río Hondo",
+  "provincia": "Catamarca"
+ },
+ "6684": {
+  "nombre": "Sitio 1",
+  "rio": "Piedra Larga",
+  "provincia": "Catamarca"
+ },
+ "6685": {
+  "nombre": "La Guardia",
+  "rio": "Laguna Setúbal",
+  "provincia": "Santa Fe"
+ },
+ "6696": {
+  "nombre": "Ruta Nacional 258",
+  "rio": "Río Villegas",
+  "provincia": "Río Negro"
+ },
+ "6698": {
+  "nombre": "Achupallas",
+  "rio": "Salado",
+  "provincia": "Buenos Aires"
+ },
+ "6706": {
+  "nombre": "Los Antiguos",
+  "rio": "Los Antiguos",
+  "provincia": "Santa Cruz"
+ },
+ "6707": {
+  "nombre": "El Quebrachal",
+  "rio": "Juramento",
+  "provincia": "Salta"
+ },
+ "6712": {
+  "nombre": "Toma SP",
+  "rio": "Gallegos",
+  "provincia": "Santa Cruz"
+ },
+ "6718": {
+  "nombre": "Puerto Tolhuin",
+  "rio": "Lago Fagnano",
+  "provincia": "Tierra del Fuego"
+ },
+ "6721": {
+  "nombre": "Pata Mora",
+  "rio": "Colorado",
+  "provincia": "Neuquén"
+ },
+ "6722": {
+  "nombre": "Ruta Provincial 90",
+  "rio": "Laguna Melincué",
+  "provincia": "Santa Fe"
+ },
+ "6726": {
+  "nombre": "Radman",
+  "rio": "Bella Vista",
+  "provincia": "Tierra del Fuego"
+ },
+ "6730": {
+  "nombre": "Puerto Gaboto",
+  "rio": "Coronda",
+  "provincia": "Santa Fe"
+ },
+ "6735": {
+  "nombre": "San Roquito",
+  "rio": "Miriñay",
+  "provincia": "Corrientes"
+ },
+ "6738": {
+  "nombre": "Sayate",
+  "rio": "Miraflores",
+  "provincia": "Jujuy"
+ },
+ "6740": {
+  "nombre": "Cholila",
+  "rio": "Carrileufú",
+  "provincia": "Chubut"
+ },
+ "6743": {
+  "nombre": "Chilecito",
+  "rio": "Durazno",
+  "provincia": "La Rioja"
+ },
+ "6744": {
+  "nombre": "Cabo San Miguel",
+  "rio": "Del Campo",
+  "provincia": "Catamarca"
+ },
+ "6745": {
+  "nombre": "Jesús María",
+  "rio": "Guanasacate",
+  "provincia": "Córdoba"
+ },
+ "6746": {
+  "nombre": "Ruta Provincial 66",
+  "rio": "Canal San Antonio",
+  "provincia": "Córdoba"
+ },
+ "6747": {
+  "nombre": "San Antonio de Areco",
+  "rio": "Areco",
+  "provincia": "Buenos Aires"
+ },
+ "6748": {
+  "nombre": "Escollera FFC",
+  "rio": "Laguna La Picasa",
+  "provincia": "Santa Fe"
+ },
+ "6757": {
+  "nombre": "Ruta Provincial 2",
+  "rio": "Canal San Antonio",
+  "provincia": "Córdoba"
+ },
+ "6763": {
+  "nombre": "Huaycama",
+  "rio": "Del Valle",
+  "provincia": "Catamarca"
+ },
+ "8218": {
+  "nombre": "Ruta Nacional 14",
+  "rio": "Gualeguaychú",
+  "provincia": "Entre Ríos"
+ },
+ "8223": {
+  "nombre": "Los Antiguos",
+  "rio": "Lago Buenos Aires",
+  "provincia": "Santa Cruz"
+ },
+ "8238": {
+  "nombre": "P.P. San Cayetano",
+  "rio": "Riachuelo",
+  "provincia": "Corrientes"
  }
 }

@@ -13,6 +13,7 @@ import time
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from difflib import SequenceMatcher
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -35,6 +36,7 @@ GEOREF = "https://apis.datos.gob.ar/georef/api/ubicacion"
 
 DIAS_MAXIMOS = 3          # una lectura más vieja que esto no se publica
 MINIMO_ESTACIONES = 40    # si llegan menos, algo anda mal: no se pisa lo anterior
+LECTURA_MINIMA = -3       # metros; por debajo se considera falla del sensor
 DIAS_SATELITE = 4         # imágenes que se combinan para rellenar las nubes
 AGUA_MINIMA = 50          # % del píxel cubierto de agua para pintarlo
 CAJA = (-65.0, -36.0, -53.0, -21.7)  # oeste, sur, este, norte
@@ -96,6 +98,8 @@ def serie(v):
 
 
 def estado(valor, alerta, evacuacion):
+    if alerta is None and evacuacion is None:
+        return "gris"  # se mide, pero no hay con qué comparar
     if evacuacion is not None and valor >= evacuacion:
         return "evacuacion"
     if alerta is not None and valor >= alerta:
@@ -116,14 +120,26 @@ def distancia_km(a, b):
     return math.hypot(dx, dy)
 
 
+def expandir(texto):
+    """Desarrolla las abreviaturas que usan las redes de medición."""
+    for patron, valor in ((r"\bA[°º]\s*", "Arroyo "), (r"\bSta\.\s*", "Santa "), (r"\bPte\.\s*", "Puente "),
+                          (r"\b(?:RN|Ruta Nac\.)\s*(?:N[°º]\s*)?(?=\d)", "Ruta Nacional "),
+                          (r"\bRP\s*(?:N[°º]\s*)?(?=\d)", "Ruta Provincial ")):
+        texto = re.sub(patron, valor, texto)
+    return texto.strip()
+
+
 def separar_nombre(nombre, rio, red):
     """La red sat2 escribe 'Río - Lugar'; la red bdhi, 'Lugar - Ruta...'."""
-    nombre = nombre.strip()
-    if red == "sat2" and " - " in nombre:
-        primero, nombre = nombre.split(" - ", 1)
-        rio = rio or primero
+    nombre = re.sub(r"\s+(MET|LIM|HID)$", "", nombre.strip()).replace("–", "-")
+    if red == "sat2":
+        partes = re.split(r"\s+-\s*|\s*-\s+", nombre, maxsplit=1)
+        if len(partes) == 2:
+            rio, nombre = rio or partes[0], partes[1]
+        nombre = re.sub(r"\s+-\s*(RN|RP)\b.*$", "", nombre)
     else:
         nombre = re.sub(r"\s+-\s+(Ruta|RP).*$", "", nombre)
+    nombre, rio = expandir(nombre), expandir(rio or "")
     rio = RIOS.get(rio, rio.title() if rio and rio.isupper() else rio)
     return nombre, rio or ""
 
@@ -133,7 +149,7 @@ def estaciones():
     for f in capa("public2:ultimas_alturas_con_timeseries"):
         p = f["properties"]
         alerta, evac = umbral(p["nivel_de_alerta"]), umbral(p["nivel_de_evacuacion"])
-        if not f["geometry"] or p["valor"] is None or (alerta is None and evac is None):
+        if not f["geometry"] or p["valor"] is None or float(p["valor"]) < LECTURA_MINIMA:
             continue
         if AHORA - fecha(p["fecha"]) > timedelta(days=DIAS_MAXIMOS):
             continue
@@ -146,18 +162,26 @@ def estaciones():
             "alerta": alerta, "evacuacion": evac, "estado": estado(valor, alerta, evac),
             "fecha": p["fecha"], "serie": ultimo_por_dia(serie(p["timeseries"])),
         })
-    if len(lista) < MINIMO_ESTACIONES:
-        raise RuntimeError(f"El INA devolvió solo {len(lista)} estaciones con umbrales")
+    con_nivel = sum(e["estado"] != "gris" for e in lista)
+    if con_nivel < MINIMO_ESTACIONES:
+        raise RuntimeError(f"El INA devolvió solo {con_nivel} estaciones con umbrales")
     return sin_repetidas(lista)
 
 
+def mismo_lugar(a, b):
+    km = distancia_km(a, b)
+    if "gris" not in (a["estado"], b["estado"]):
+        return km < 8 and abs((a["alerta"] or 0) - (b["alerta"] or 0)) < 0.1
+    parecido = SequenceMatcher(None, a["nombre"].lower(), b["nombre"].lower()).ratio()
+    return km < 0.5 or (km < 10 and parecido > 0.7)
+
+
 def sin_repetidas(lista):
-    """Un mismo puerto puede estar en dos redes: queda la de Prefectura."""
-    lista.sort(key=lambda e: e["red"] != "alturas_prefe")
+    """Un mismo puerto puede estar en dos redes: queda la que tiene niveles y, si no, la de Prefectura."""
+    lista.sort(key=lambda e: (e["estado"] == "gris", e["red"] != "alturas_prefe"))
     unicas = []
     for e in lista:
-        if not any(u["red"] != e["red"] and distancia_km(u, e) < 8
-                   and abs((u["alerta"] or 0) - (e["alerta"] or 0)) < 0.1 for u in unicas):
+        if not any(u["red"] != e["red"] and mismo_lugar(u, e) for u in unicas):
             unicas.append(e)
     return unicas
 
@@ -171,6 +195,7 @@ def completar_lugares(lista):
         try:
             for e, r in zip(nuevas, json.loads(bajar(GEOREF, cuerpo))["resultados"]):
                 prov = (r["ubicacion"].get("provincia") or {}).get("nombre") or ""
+                prov = "Tierra del Fuego" if prov.startswith("Tierra del Fuego") else prov
                 lugares[e["id"]] = {"nombre": e["nombre"], "rio": e["rio"], "provincia": prov}
             guardar(LUGARES, lugares, indent=1)
         except (OSError, KeyError, ValueError) as err:
@@ -288,7 +313,7 @@ def main():
     historial.append({"fecha": ahora, "alturas": {e["id"]: e["valor"] for e in lista}})
     guardar(HISTORIAL, historial[-1500:], separators=(",", ":"))
 
-    cuenta = {k: sum(e["estado"] == k for e in lista) for k in ("evacuacion", "alerta", "normal")}
+    cuenta = {k: sum(e["estado"] == k for e in lista) for k in ("evacuacion", "alerta", "normal", "gris")}
     print(f"{len(lista)} estaciones {cuenta}, {sum('pronostico' in e for e in lista)} con pronóstico, satélite {agua}")
     for f in fallas:
         print("::warning::Se conservó el dato anterior de", f)
