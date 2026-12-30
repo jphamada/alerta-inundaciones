@@ -1,0 +1,77 @@
+/* Versión PachaData: solo diseño. El contenido y el funcionamiento están en ../mapa.js */
+:root {
+  --bosque: #006a38;
+  --bosque-oscuro: #004f28;
+  --oliva: #536941;
+  --salvia: #f6f8f5;
+  --terracota-texto: #b42800;
+  --borde: #bec9be;
+
+  --tinta: #1b1c1c;
+  --suave: #5e5e5e;
+  --linea: #dae6d9;
+  --evacuacion: #ba1a1a;
+  --alerta: #f08c00;
+  --normal: #006a38;
+  --sin: #899489;
+  --mapa-fondo: #f6f8f5;
+  --mapa-agua: #d3e0e2;
+  --mapa-rio: #b5cbd0;
+  --mono: "Spline Sans Mono", ui-monospace, Consolas, monospace;
+}
+body { font-family: Lato, system-ui, "Segoe UI", Roboto, Arial, sans-serif; line-height: 1.5; }
+:focus-visible { outline-color: var(--bosque); }
+
+.marca { display: flex; align-items: center; gap: 10px; padding: 14px 24px 0; color: var(--bosque); font-size: 16px; }
+.marca img { display: block; border-radius: 50%; }
+.marca b { font-weight: 700; }
+.marca span { margin-left: auto; color: var(--oliva); font-size: 12.8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
+
+header { padding: 10px 24px 16px; }
+h1 { color: var(--bosque); font-size: 28px; font-weight: 400; line-height: 1.22; letter-spacing: -.8px; }
+h1 strong { font-weight: 900; }
+#bajada { margin: 4px 0 12px; }
+.vistas { border-color: var(--bosque); border-radius: 4px; }
+.vistas button { color: var(--bosque); font-weight: 700; }
+.vistas button + button { border-left-color: var(--bosque); }
+.vistas button:hover { background: var(--salvia); }
+.vistas [aria-pressed="true"], .vistas [aria-pressed="true"]:hover { background: var(--bosque); color: #fff; }
+
+#zona { background: var(--salvia); border-color: var(--linea); }
+.botones button { border-color: var(--borde); border-radius: 4px; color: var(--bosque); font-weight: 700; }
+.botones button:hover { background: var(--salvia); }
+.botones [aria-pressed="true"] { border-color: var(--agua); }
+.muestra-agua { border-radius: 2px; }
+.maplibregl-ctrl-group { border-radius: 4px; }
+
+#panel { padding: 16px; border: 0; border-radius: 4px; box-shadow: 0 0 32px rgba(0, 0, 0, .1); }
+#cerrar { background: var(--salvia); color: var(--bosque); }
+#cerrar:hover { background: var(--linea); }
+#panel h2 { color: var(--bosque); font-size: 22px; font-weight: 400; }
+#panel .lugar { color: var(--oliva); font-weight: 700; }
+.grafico text { font-family: var(--mono); }
+.grafico .fuerte { font-family: inherit; font-weight: 700; }
+.lectura, th:last-child, td:last-child { font-family: var(--mono); }
+caption { color: var(--bosque); font-size: 20px; font-weight: 400; }
+td button { font-weight: 700; }
+
+footer { padding: 12px 24px 16px; background: var(--salvia); font-size: 12.8px; }
+#pie { font-family: var(--mono); font-size: 12px; }
+footer a { color: var(--terracota-texto); }
+summary { color: var(--bosque); font-weight: 700; }
+.viejo { color: var(--evacuacion); }
+
+@media (max-width: 600px) {
+  .marca { padding: 10px 16px 0; font-size: 15px; }
+  .marca span { font-size: 11px; letter-spacing: .6px; }
+  header { padding: 6px 16px 12px; }
+  h1 { font-size: 21px; letter-spacing: -.4px; }
+  #bajada { margin-bottom: 8px; }
+  #panel { max-height: 70%; border-radius: 12px 12px 0 0; box-shadow: 0 0 32px rgba(0, 0, 0, .18); }
+  footer { padding: 8px 16px 10px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button { transition: background-color .15s ease-out, color .15s ease-out; }
+  #panel { animation: entrar .3s cubic-bezier(.2, 0, 0, 1); }
+  @keyframes entrar { from { opacity: 0; transform: translateY(12px); } }
+}

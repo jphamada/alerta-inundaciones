@@ -6,39 +6,11 @@
 <title>Mapa de la crecida: la altura de los ríos</title>
 <meta name="description" content="Dónde los ríos superan los niveles de alerta y de evacuación, y qué se espera para los próximos días.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.css">
-<link rel="stylesheet" href="mapa.css">
+<link rel="stylesheet" href="mapa.css?v=2">
 </head>
 <body>
-<main id="app">
-  <header>
-    <h1 id="titular" aria-live="polite">Cargando el mapa…</h1>
-    <p id="bajada"></p>
-    <div class="vistas" id="vistas" role="group" aria-label="Momento que muestra el mapa"></div>
-  </header>
-
-  <section id="zona" aria-label="Mapa">
-    <div id="mapa"></div>
-    <div class="botones">
-      <button type="button" id="b-agua" aria-pressed="false" hidden><span class="muestra-agua" aria-hidden="true"></span>Zonas con agua</button>
-      <button type="button" id="b-lista" aria-expanded="false" aria-controls="panel">Ver lista</button>
-    </div>
-    <aside id="panel" hidden tabindex="-1" aria-label="Detalle">
-      <button type="button" id="cerrar" aria-label="Cerrar">×</button>
-      <div id="contenido"></div>
-    </aside>
-  </section>
-
-  <footer>
-    <ul id="referencias" aria-label="Referencias"></ul>
-    <p id="pie"></p>
-    <details id="mas">
-      <summary>Cómo leer este mapa</summary>
-      <p id="nota"></p>
-      <p id="fuentes"></p>
-    </details>
-  </footer>
-</main>
+<main id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.2/dist/maplibre-gl.js"></script>
-<script src="mapa.js"></script>
+<script src="mapa.js?v=2"></script>
 </body>
 </html>

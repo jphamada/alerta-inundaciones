@@ -19,10 +19,22 @@ Abrir http://localhost:8765 o http://localhost:8765/ejemplo-nota.html (el mapa d
   width="100%" height="700" style="width:100%;height:clamp(600px,88vh,760px);border:0"></iframe>
 ```
 
+Para la versión con el diseño de PachaData, usar `https://jphamada.github.io/alerta-inundaciones/pachadata/`.
+
 Se puede elegir con qué abre agregando a la dirección:
 
 - `?vista=semana` o `?vista=quincena`: pronóstico
 - `?agua=1`: zonas con agua encendidas
+
+## Las dos versiones
+
+Las dos comparten datos, textos y funcionamiento. **Todo cambio debe quedar en ambas.**
+
+- `sitio/mapa.js`: motor común. Lo que se cambia acá aparece en las dos.
+- `sitio/mapa.css`: diseño de la original y base de la otra.
+- `sitio/pachadata/pachadata.css`: solo los colores, tipografías y formas de PachaData.
+
+Al modificar el JS o el CSS, subir el número de `?v=` en los dos `index.html`, para que los navegadores no usen archivos viejos.
 
 ## Publicarlo
 

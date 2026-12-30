@@ -1,6 +1,40 @@
 (() => {
   "use strict";
 
+  // Motor común a todas las versiones del mapa. El diseño de cada una está en su CSS:
+  // los colores de los puntos, los gráficos y el mapa base salen de las variables de :root.
+  const DATOS = new URL("datos/", document.currentScript.src).href;
+  const tono = (nombre) => getComputedStyle(document.documentElement).getPropertyValue(`--${nombre}`).trim();
+  const ESQUELETO = `
+  <header>
+    <h1 id="titular" aria-live="polite">Cargando el mapa…</h1>
+    <p id="bajada"></p>
+    <div class="vistas" id="vistas" role="group" aria-label="Momento que muestra el mapa"></div>
+  </header>
+
+  <section id="zona" aria-label="Mapa">
+    <div id="mapa"></div>
+    <div class="botones">
+      <button type="button" id="b-agua" aria-pressed="false" hidden><span class="muestra-agua" aria-hidden="true"></span>Zonas con agua</button>
+      <button type="button" id="b-lista" aria-expanded="false" aria-controls="panel">Ver lista</button>
+    </div>
+    <aside id="panel" hidden tabindex="-1" aria-label="Detalle">
+      <button type="button" id="cerrar" aria-label="Cerrar">×</button>
+      <div id="contenido"></div>
+    </aside>
+  </section>
+
+  <footer>
+    <ul id="referencias" aria-label="Referencias"></ul>
+    <p id="pie"></p>
+    <details id="mas">
+      <summary>Cómo leer este mapa</summary>
+      <p id="nota"></p>
+      <p id="fuentes"></p>
+    </details>
+  </footer>`;
+  if (!document.getElementById("titular")) document.getElementById("app").insertAdjacentHTML("beforeend", ESQUELETO);
+
   // Mapa base: OpenStreetMap servido por OpenFreeMap (gratuito y apto para medios).
   const ESTILO = "https://tiles.openfreemap.org/styles/positron";
   const ENCUADRE = [[-61.6, -34.9], [-54.2, -25.1]];
@@ -9,11 +43,11 @@
   const HORAS_VIEJO = 36;
 
   const ESTADOS = {
-    evacuacion: { color: "#c8102e", texto: "Supera el nivel de evacuación", breve: "Evacuación", radio: 9, orden: 0 },
-    alerta: { color: "#f08c00", texto: "Supera el nivel de alerta", breve: "Alerta", radio: 7.5, orden: 1 },
-    normal: { color: "#12a594", texto: "Debajo del nivel de alerta", breve: "Debajo de alerta", radio: 5.5, orden: 2 },
-    gris: { color: "#8b96a1", texto: "Sin nivel de alerta definido", breve: "Sin nivel definido", radio: 4.5, orden: 3 },
-    sin: { color: "#8b96a1", texto: "Sin pronóstico", breve: "Sin pronóstico", radio: 3.5, orden: 3 },
+    evacuacion: { color: tono("evacuacion"), texto: "Supera el nivel de evacuación", breve: "Evacuación", radio: 9, orden: 0 },
+    alerta: { color: tono("alerta"), texto: "Supera el nivel de alerta", breve: "Alerta", radio: 7.5, orden: 1 },
+    normal: { color: tono("normal"), texto: "Debajo del nivel de alerta", breve: "Debajo de alerta", radio: 5.5, orden: 2 },
+    gris: { color: tono("sin"), texto: "Sin nivel de alerta definido", breve: "Sin nivel definido", radio: 4.5, orden: 3 },
+    sin: { color: tono("sin"), texto: "Sin pronóstico", breve: "Sin pronóstico", radio: 3.5, orden: 3 },
   };
   // Cada vista futura usa el pronóstico del día más cercano a "dias", dentro del rango.
   const VISTAS = {
@@ -85,7 +119,7 @@
     const lado = 2 * r + 3;
     return el("svg", { width: lado, height: lado, viewBox: `${-lado / 2} ${-lado / 2} ${lado} ${lado}`, "aria-hidden": "true" },
       el("circle", { r, fill: color, stroke: "#fff", "stroke-width": 1.5 }),
-      flecha ? el("path", { d: flecha, fill: "none", stroke: estado === "alerta" ? "#16202b" : "#fff", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }) : null);
+      flecha ? el("path", { d: flecha, fill: "none", stroke: estado === "alerta" ? tono("tinta") : "#fff", "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round" }) : null);
   }
 
   // ---------- mapa ----------
@@ -96,13 +130,14 @@
       if (!r.ok) throw new Error(r.status);
       estilo = await r.json();
     } catch {
-      return { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#f2f3f0" } }] };
+      return { version: 8, sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": tono("mapa-fondo") } }] };
     }
     for (const c of estilo.layers) {
       const t = c.layout?.["text-field"];
       if (t && JSON.stringify(t).includes("name")) c.layout["text-field"] = ["coalesce", ["get", "name:es"], ["get", "name"]];
-      if (c.id === "water") c.paint = { ...c.paint, "fill-color": "#cfdde6" };
-      if (c.id === "waterway") c.paint = { ...c.paint, "line-color": "#b9ccd8" };
+      if (c.id === "water") c.paint = { ...c.paint, "fill-color": tono("mapa-agua") };
+      if (c.id === "waterway") c.paint = { ...c.paint, "line-color": tono("mapa-rio") };
+      if (c.id === "background") c.paint = { ...c.paint, "background-color": tono("mapa-fondo") };
     }
     return estilo;
   }
@@ -142,7 +177,7 @@
     pintarReferencias();
     if (!mapa?.isStyleLoaded() && !mapa?.getLayer("agua")) return; // se completa en "load"
     if (si && !mapa.getSource("agua")) {
-      mapa.addSource("agua", { type: "image", url: `datos/agua.png?${encodeURIComponent(datos.actualizado)}`, coordinates: datos.satelite.esquinas });
+      mapa.addSource("agua", { type: "image", url: `${DATOS}agua.png?${encodeURIComponent(datos.actualizado)}`, coordinates: datos.satelite.esquinas });
       const rotulos = mapa.getStyle().layers.find((c) => c.type === "symbol")?.id;
       mapa.addLayer({ id: "agua", type: "raster", source: "agua", paint: { "raster-opacity": 0.85, "raster-resampling": "nearest", "raster-fade-duration": 0 } }, rotulos);
     }
@@ -162,16 +197,16 @@
     const n = c.evacuacion || c.alerta;
     const nivel = c.evacuacion ? "evacuación" : "alerta";
     if (vista === "hoy") {
-      $("titular").textContent = n
-        ? `Los ríos superan el nivel de ${nivel} en ${n} de los ${conDato} puntos con nivel definido`
-        : `Ningún punto de medición supera el nivel de alerta`;
+      $("titular").replaceChildren(...n
+        ? [`Los ríos superan el nivel de ${nivel} en `, el("strong", {}, `${n} de los ${conDato}`), " puntos con nivel definido"]
+        : [`Ningún punto de medición supera el nivel de alerta`]);
       $("bajada").textContent = "Tocá un punto para ver la altura del río en ese lugar.";
     } else {
       const dias = datos.estaciones.map((e) => situacion(e).dia).filter(Boolean).sort();
       const [a, b] = [dias[0], dias.at(-1)];
-      $("titular").textContent = n
-        ? `${VISTAS[vista].boton}, los ríos superarían el nivel de ${nivel} en ${n} de los ${conDato} puntos con pronóstico`
-        : `${VISTAS[vista].boton}, ningún punto con pronóstico superaría el nivel de alerta`;
+      $("titular").replaceChildren(...n
+        ? [`${VISTAS[vista].boton}, los ríos superarían el nivel de ${nivel} en `, el("strong", {}, `${n} de los ${conDato}`), " puntos con pronóstico"]
+        : [`${VISTAS[vista].boton}, ningún punto con pronóstico superaría el nivel de alerta`]);
       $("bajada").textContent = `${a === b ? `Para el ${largo(a)}` : `Entre el ${largo(a)} y el ${largo(b)}`}. La flecha indica si el río subiría o bajaría.`;
     }
   }
@@ -295,7 +330,7 @@
     const W = 298, H = 168, m = { i: 4, d: 4, s: 18, b: 20 };
     const t = (d) => aFecha(d).getTime();
     const t0 = t(todos[0].d), t1 = t(todos.at(-1).d);
-    const niveles = [["Evacuación", e.evacuacion, "#c8102e"], ["Alerta", e.alerta, "#f08c00"]].filter((n) => n[1] !== null);
+    const niveles = [["Evacuación", e.evacuacion, tono("evacuacion")], ["Alerta", e.alerta, tono("alerta")]].filter((n) => n[1] !== null);
     const valores = [...todos.flatMap((p) => [p.v, p.a, p.b]), ...niveles.map((n) => n[1])].filter((v) => v !== null && v !== undefined);
     let v0 = Math.min(...valores), v1 = Math.max(...valores);
     // Al menos 1 metro de escala, para que unos centímetros no parezcan una gran crecida
@@ -313,7 +348,7 @@
     if (banda.length) {
       const ini = ultimo ? [{ d: ultimo.d, a: ultimo.v, b: ultimo.v }] : [];
       const z = [...ini, ...banda];
-      svg.append(el("path", { fill: "#16202b", opacity: 0.1, d: z.map((p, i) => `${i ? "L" : "M"}${x(p.d)} ${y(p.b)}`).join("") + z.reverse().map((p) => `L${x(p.d)} ${y(p.a)}`).join("") + "Z" }));
+      svg.append(el("path", { fill: tono("tinta"), opacity: 0.1, d: z.map((p, i) => `${i ? "L" : "M"}${x(p.d)} ${y(p.b)}`).join("") + z.reverse().map((p) => `L${x(p.d)} ${y(p.a)}`).join("") + "Z" }));
     }
     // Rótulos de los niveles: separados aunque los valores sean casi iguales
     const juntos = niveles.length === 2 && Math.abs(y(niveles[0][1]) - y(niveles[1][1])) < 13;
@@ -321,15 +356,15 @@
       svg.append(el("line", { x1: m.i, x2: W - m.d, y1: y(v), y2: y(v), stroke: color, "stroke-width": 1.5 }),
         el("text", { x: W - m.d, y: y(v) + (i === 1 && (juntos || y(v) < 32) ? 12 : -4), "text-anchor": "end", stroke: "#fff", "stroke-width": 3, "paint-order": "stroke" }, nombre));
     });
-    if (pasado.length > 1) svg.append(el("path", { d: linea(pasado), fill: "none", stroke: "#16202b", "stroke-width": 2, "stroke-linejoin": "round" }));
-    if (futuro.length) svg.append(el("path", { d: linea(ultimo ? [ultimo, ...futuro] : futuro), fill: "none", stroke: "#16202b", "stroke-width": 2, "stroke-dasharray": "4 4" }));
-    if (ultimo) svg.append(el("circle", { cx: x(ultimo.d), cy: y(ultimo.v), r: 4, fill: "#16202b", stroke: "#fff", "stroke-width": 2 }));
+    if (pasado.length > 1) svg.append(el("path", { d: linea(pasado), fill: "none", stroke: tono("tinta"), "stroke-width": 2, "stroke-linejoin": "round" }));
+    if (futuro.length) svg.append(el("path", { d: linea(ultimo ? [ultimo, ...futuro] : futuro), fill: "none", stroke: tono("tinta"), "stroke-width": 2, "stroke-dasharray": "4 4" }));
+    if (ultimo) svg.append(el("circle", { cx: x(ultimo.d), cy: y(ultimo.v), r: 4, fill: tono("tinta"), stroke: "#fff", "stroke-width": 2 }));
     const ejes = [[todos[0].d, "start"], [todos.at(-1).d, "end"]];
     if (futuro.length && ultimo) ejes.push([ultimo.d, "middle"]);
     for (const [d, a] of ejes) svg.append(el("text", { x: x(d), y: H - 5, "text-anchor": a }, corto(d)));
 
-    const guia = el("line", { y1: m.s, y2: H - m.b, stroke: "#8b96a1", "stroke-width": 1, visibility: "hidden" });
-    const bola = el("circle", { r: 4, fill: "#16202b", stroke: "#fff", "stroke-width": 2, visibility: "hidden" });
+    const guia = el("line", { y1: m.s, y2: H - m.b, stroke: tono("sin"), "stroke-width": 1, visibility: "hidden" });
+    const bola = el("circle", { r: 4, fill: tono("tinta"), stroke: "#fff", "stroke-width": 2, visibility: "hidden" });
     svg.append(guia, bola);
     const marcar = (p) => {
       guia.setAttribute("x1", x(p.d)); guia.setAttribute("x2", x(p.d));
@@ -361,7 +396,7 @@
   // ---------- inicio ----------
   async function iniciar() {
     try {
-      const r = await fetch("datos/datos.json", { cache: "no-cache" });
+      const r = await fetch(`${DATOS}datos.json`, { cache: "no-cache" });
       if (!r.ok) throw new Error(r.status);
       datos = await r.json();
     } catch {
