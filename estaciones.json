@@ -1,0 +1,402 @@
+{
+ "8": {
+  "nombre": "Andresito",
+  "rio": "Iguazú",
+  "provincia": "Misiones"
+ },
+ "9": {
+  "nombre": "Puerto Iguazú",
+  "rio": "Paraná",
+  "provincia": "Misiones"
+ },
+ "10": {
+  "nombre": "Libertad",
+  "rio": "Paraná",
+  "provincia": "Misiones"
+ },
+ "11": {
+  "nombre": "Eldorado",
+  "rio": "Paraná",
+  "provincia": "Misiones"
+ },
+ "12": {
+  "nombre": "Libertador",
+  "rio": "Paraná",
+  "provincia": "Misiones"
+ },
+ "13": {
+  "nombre": "Santa Ana",
+  "rio": "Paraná",
+  "provincia": "Misiones"
+ },
+ "14": {
+  "nombre": "Posadas",
+  "rio": "Paraná",
+  "provincia": "Misiones"
+ },
+ "15": {
+  "nombre": "Ituzaingó",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "16": {
+  "nombre": "Itá Ibaté",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "17": {
+  "nombre": "Itatí",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "18": {
+  "nombre": "Paso de la Patria",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "19": {
+  "nombre": "Corrientes",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "20": {
+  "nombre": "Barranqueras",
+  "rio": "Barranqueras",
+  "provincia": "Chaco"
+ },
+ "21": {
+  "nombre": "Empedrado",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "22": {
+  "nombre": "Bella Vista",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "23": {
+  "nombre": "Goya",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "24": {
+  "nombre": "Reconquista",
+  "rio": "San Javier",
+  "provincia": "Santa Fe"
+ },
+ "25": {
+  "nombre": "Esquina",
+  "rio": "Paraná",
+  "provincia": "Corrientes"
+ },
+ "26": {
+  "nombre": "La Paz",
+  "rio": "Paraná",
+  "provincia": "Entre Ríos"
+ },
+ "27": {
+  "nombre": "Santa Elena",
+  "rio": "Paraná",
+  "provincia": "Entre Ríos"
+ },
+ "28": {
+  "nombre": "Hernandarias",
+  "rio": "Paraná",
+  "provincia": "Entre Ríos"
+ },
+ "29": {
+  "nombre": "Paraná",
+  "rio": "Paraná",
+  "provincia": "Entre Ríos"
+ },
+ "30": {
+  "nombre": "Santa Fe",
+  "rio": "Paraná",
+  "provincia": "Santa Fe"
+ },
+ "31": {
+  "nombre": "Diamante",
+  "rio": "Paraná",
+  "provincia": "Entre Ríos"
+ },
+ "32": {
+  "nombre": "Victoria",
+  "rio": "Victoria",
+  "provincia": "Entre Ríos"
+ },
+ "33": {
+  "nombre": "San Lorenzo",
+  "rio": "Paraná",
+  "provincia": "Santa Fe"
+ },
+ "34": {
+  "nombre": "Rosario",
+  "rio": "Paraná",
+  "provincia": "Santa Fe"
+ },
+ "35": {
+  "nombre": "Villa Constitución",
+  "rio": "Paraná",
+  "provincia": "Santa Fe"
+ },
+ "36": {
+  "nombre": "San Nicolás",
+  "rio": "Paraná",
+  "provincia": "Buenos Aires"
+ },
+ "37": {
+  "nombre": "Ramallo",
+  "rio": "Paraná",
+  "provincia": "Buenos Aires"
+ },
+ "38": {
+  "nombre": "San Pedro",
+  "rio": "Paraná",
+  "provincia": "Buenos Aires"
+ },
+ "39": {
+  "nombre": "Baradero",
+  "rio": "Baradero",
+  "provincia": "Buenos Aires"
+ },
+ "40": {
+  "nombre": "Zárate",
+  "rio": "Paraná de las Palmas",
+  "provincia": "Buenos Aires"
+ },
+ "41": {
+  "nombre": "Campana",
+  "rio": "Paraná de las Palmas",
+  "provincia": "Buenos Aires"
+ },
+ "42": {
+  "nombre": "Escobar",
+  "rio": "Paraná de las Palmas",
+  "provincia": "Buenos Aires"
+ },
+ "43": {
+  "nombre": "Villa Paranacito",
+  "rio": "La Tinta",
+  "provincia": "Entre Ríos"
+ },
+ "44": {
+  "nombre": "Canal Nuevo",
+  "rio": "",
+  "provincia": "Entre Ríos"
+ },
+ "45": {
+  "nombre": "Ibicuy",
+  "rio": "Paraná Ibicuy",
+  "provincia": "Entre Ríos"
+ },
+ "46": {
+  "nombre": "Puerto Ruiz",
+  "rio": "Gualeguay",
+  "provincia": "Entre Ríos"
+ },
+ "47": {
+  "nombre": "Martín García",
+  "rio": "Río de la Plata",
+  "provincia": "Buenos Aires"
+ },
+ "48": {
+  "nombre": "Guazucito",
+  "rio": "Paraná Guazú",
+  "provincia": "Buenos Aires"
+ },
+ "49": {
+  "nombre": "Tigre",
+  "rio": "Luján",
+  "provincia": "Buenos Aires"
+ },
+ "50": {
+  "nombre": "Dique Luján",
+  "rio": "Luján",
+  "provincia": "Buenos Aires"
+ },
+ "51": {
+  "nombre": "Chaná Miní",
+  "rio": "Chaná",
+  "provincia": "Buenos Aires"
+ },
+ "52": {
+  "nombre": "San Fernando",
+  "rio": "Luján",
+  "provincia": "Buenos Aires"
+ },
+ "53": {
+  "nombre": "San Isidro",
+  "rio": "Río de la Plata",
+  "provincia": "Buenos Aires"
+ },
+ "54": {
+  "nombre": "Olivos",
+  "rio": "Río de la Plata",
+  "provincia": "Buenos Aires"
+ },
+ "55": {
+  "nombre": "Puerto Pilcomayo",
+  "rio": "Paraguay",
+  "provincia": "Formosa"
+ },
+ "57": {
+  "nombre": "Puerto Formosa",
+  "rio": "Paraguay",
+  "provincia": "Formosa"
+ },
+ "58": {
+  "nombre": "Bermejo",
+  "rio": "Paraguay",
+  "provincia": "Chaco"
+ },
+ "65": {
+  "nombre": "San Javier",
+  "rio": "Uruguay",
+  "provincia": "Misiones"
+ },
+ "66": {
+  "nombre": "Puerto Concepción",
+  "rio": "Uruguay",
+  "provincia": "Misiones"
+ },
+ "67": {
+  "nombre": "Garruchos",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "68": {
+  "nombre": "Santo Tomé",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "69": {
+  "nombre": "Alvear",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "70": {
+  "nombre": "La Cruz",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "71": {
+  "nombre": "Yapeyú",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "72": {
+  "nombre": "Paso de los Libres",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "73": {
+  "nombre": "Bonpland",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "74": {
+  "nombre": "Monte Caseros",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "75": {
+  "nombre": "Mocoretá",
+  "rio": "Uruguay",
+  "provincia": "Corrientes"
+ },
+ "77": {
+  "nombre": "Salto Grande (aguas arriba)",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "78": {
+  "nombre": "Salto Grande (aguas abajo)",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "79": {
+  "nombre": "Concordia",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "80": {
+  "nombre": "Colón",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "81": {
+  "nombre": "Concepción del Uruguay",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "82": {
+  "nombre": "Campichuelo",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "84": {
+  "nombre": "Boca Gualeguaychú",
+  "rio": "Uruguay",
+  "provincia": "Entre Ríos"
+ },
+ "85": {
+  "nombre": "Buenos Aires",
+  "rio": "Río de la Plata",
+  "provincia": "Ciudad de Buenos Aires"
+ },
+ "86": {
+  "nombre": "La Plata",
+  "rio": "Río de la Plata",
+  "provincia": "Buenos Aires"
+ },
+ "99": {
+  "nombre": "Gualeguaychú",
+  "rio": "Gualeguaychú",
+  "provincia": "Entre Ríos"
+ },
+ "103": {
+  "nombre": "Recreo",
+  "rio": "Salado",
+  "provincia": "Santa Fe"
+ },
+ "105": {
+  "nombre": "Tostado",
+  "rio": "Salado",
+  "provincia": "Santa Fe"
+ },
+ "174": {
+  "nombre": "San Justo",
+  "rio": "Salado",
+  "provincia": "Santa Fe"
+ },
+ "175": {
+  "nombre": "Emilia",
+  "rio": "Salado",
+  "provincia": "Santa Fe"
+ },
+ "1094": {
+  "nombre": "Ruta Provincial 38",
+  "rio": "Salado",
+  "provincia": "Santa Fe"
+ },
+ "1679": {
+  "nombre": "Santo Tomé",
+  "rio": "Salado",
+  "provincia": "Santa Fe"
+ },
+ "1680": {
+  "nombre": "Cululú",
+  "rio": "Salado",
+  "provincia": "Santa Fe"
+ },
+ "2128": {
+  "nombre": "Luján",
+  "rio": "Luján",
+  "provincia": "Buenos Aires"
+ },
+ "2203": {
+  "nombre": "Rosario del Tala",
+  "rio": "Gualeguay",
+  "provincia": "Entre Ríos"
+ }
+}
