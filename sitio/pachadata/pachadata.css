@@ -30,12 +30,6 @@ body { font-family: Lato, system-ui, "Segoe UI", Roboto, Arial, sans-serif; line
 header { padding: 10px 24px 16px; }
 h1 { color: var(--bosque); font-size: 28px; font-weight: 400; line-height: 1.22; letter-spacing: -.8px; }
 h1 strong { font-weight: 900; }
-#bajada { margin: 4px 0 12px; }
-.vistas { border-color: var(--bosque); border-radius: 4px; }
-.vistas button { color: var(--bosque); font-weight: 700; }
-.vistas button + button { border-left-color: var(--bosque); }
-.vistas button:hover { background: var(--salvia); }
-.vistas [aria-pressed="true"], .vistas [aria-pressed="true"]:hover { background: var(--bosque); color: #fff; }
 
 #zona { background: var(--salvia); border-color: var(--linea); }
 .botones button { border-color: var(--borde); border-radius: 4px; color: var(--bosque); font-weight: 700; }
@@ -66,7 +60,6 @@ summary { color: var(--bosque); font-weight: 700; }
   .marca span { font-size: 11px; letter-spacing: .6px; }
   header { padding: 6px 16px 12px; }
   h1 { font-size: 21px; letter-spacing: -.4px; }
-  #bajada { margin-bottom: 8px; }
   #panel { max-height: 70%; border-radius: 12px 12px 0 0; box-shadow: 0 0 32px rgba(0, 0, 0, .18); }
   footer { padding: 8px 16px 10px; }
 }

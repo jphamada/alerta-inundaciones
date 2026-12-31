@@ -205,25 +205,6 @@ def completar_lugares(lista):
         e.update(lugares.get(e["id"], {}))
 
 
-def pronosticos():
-    """{id: [[día, valor central, mínimo, máximo], ...]}, un punto por día."""
-    centro, bajo, alto = ("medio", "main"), ("inferior", "p05", "p01"), ("superior", "p95", "p99")
-    salida = {}
-    for f in capa("a5:last_prono_public_by_var"):
-        p = f["properties"]
-        dias = {}
-        for f_punto, valor, tipo in sorted(serie(p["timeseries"])):
-            d = dias.setdefault(fecha(f_punto).astimezone(AR).date().isoformat(), {})
-            for clave, tipos in (("c", centro), ("b", bajo), ("a", alto)):
-                if tipo in tipos:
-                    d[clave] = numero(valor)
-        hoy = AHORA.astimezone(AR).date().isoformat()
-        puntos = [[d, v["c"], v.get("b"), v.get("a")] for d, v in sorted(dias.items()) if d > hoy and "c" in v]
-        if puntos:
-            salida[str(p["estacion_id"])] = {"emitido": p["fecha_emision"], "puntos": puntos}
-    return salida
-
-
 def mercator(lon, lat):
     r = 6378137
     return r * math.radians(lon), r * math.log(math.tan(math.pi / 4 + math.radians(lat) / 2))
@@ -284,18 +265,11 @@ def satelite():
 def main():
     SALIDA.mkdir(parents=True, exist_ok=True)
     previo = leer(SALIDA / "datos.json", {})
-    with ThreadPoolExecutor(3) as pool:
-        t_est, t_pro, t_sat = pool.submit(estaciones), pool.submit(pronosticos), pool.submit(satelite)
+    with ThreadPoolExecutor(2) as pool:
+        t_est, t_sat = pool.submit(estaciones), pool.submit(satelite)
     lista = t_est.result()  # sin estaciones no hay mapa: el error corta y queda lo anterior
     completar_lugares(lista)
     fallas = []
-    try:
-        pron = t_pro.result()
-    except Exception as err:
-        fallas.append(f"pronóstico: {err}")
-        hoy = AHORA.astimezone(AR).date().isoformat()
-        pron = {e["id"]: {**e["pronostico"], "puntos": [p for p in e["pronostico"]["puntos"] if p[0] > hoy]}
-                for e in previo.get("estaciones", []) if e.get("pronostico")}
     try:
         agua = t_sat.result()
     except Exception as err:
@@ -303,8 +277,6 @@ def main():
         agua = previo.get("satelite")
     for e in lista:
         del e["red"]
-        if pron.get(e["id"], {}).get("puntos"):
-            e["pronostico"] = pron[e["id"]]
     lista.sort(key=lambda e: (e["rio"], -e["lat"]))
     ahora = AHORA.isoformat(timespec="seconds")
     guardar(SALIDA / "datos.json", {"actualizado": ahora, "satelite": agua, "estaciones": lista}, separators=(",", ":"))
@@ -314,7 +286,7 @@ def main():
     guardar(HISTORIAL, historial[-1500:], separators=(",", ":"))
 
     cuenta = {k: sum(e["estado"] == k for e in lista) for k in ("evacuacion", "alerta", "normal", "gris")}
-    print(f"{len(lista)} estaciones {cuenta}, {sum('pronostico' in e for e in lista)} con pronóstico, satélite {agua}")
+    print(f"{len(lista)} estaciones {cuenta}, satélite {agua}")
     for f in fallas:
         print("::warning::Se conservó el dato anterior de", f)
 

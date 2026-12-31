@@ -29,12 +29,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 header { padding: 12px 16px; }
 h1 { margin: 0; font-size: 21px; line-height: 1.2; text-wrap: balance; }
 h1 strong { font-weight: inherit; }
-#bajada { margin: 4px 0 10px; color: var(--suave); }
-.vistas { display: flex; max-width: 460px; border: 1px solid var(--tinta); border-radius: 8px; overflow: hidden; }
-.vistas button { flex: 1; min-height: 40px; padding: 6px; border: 0; background: none; font-weight: 600; line-height: 1.15; }
-.vistas button + button { border-left: 1px solid var(--tinta); }
-.vistas [aria-pressed="true"] { background: var(--tinta); color: #fff; }
-.vistas button:focus-visible { outline-offset: -5px; outline-color: currentColor; }
+#bajada { margin: 4px 0 0; color: var(--suave); }
 
 #zona { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #f2f3f0; border-block: 1px solid var(--linea); }
 #mapa { position: absolute; inset: 0; z-index: 0; }
@@ -93,8 +88,7 @@ footer a { color: inherit; }
 @media (max-width: 600px) {
   header { padding: 10px 12px; }
   h1 { font-size: 18px; }
-  #bajada { font-size: 14px; margin-bottom: 8px; }
-  .vistas button { font-size: 14px; }
+  #bajada { font-size: 14px; }
   #panel { position: fixed; top: auto; bottom: 0; left: 0; right: 0; width: auto; max-height: 76%; box-shadow: 0 -4px 20px rgba(22, 32, 43, .18); border-width: 1px 0 0; border-radius: 14px 14px 0 0; }
   footer { padding: 8px 12px 10px; }
   #referencias { gap: 4px 14px; font-size: 13px; }
